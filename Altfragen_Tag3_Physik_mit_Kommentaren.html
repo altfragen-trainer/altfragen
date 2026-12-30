@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Altfragen"><meta name="robots" content="noindex,nofollow"><title>Altfragen-Trainer</title>
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2064%2064%22%20aria-hidden%3D%22true%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22lg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f0743f%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c9401b%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2216%22%20fill%3D%22url%28%23lg%29%22/%3E%3Cpath%20d%3D%22M20%2046%20L32%2016%20L44%2046%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M25%2035%20H39%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2246%22%20r%3D%229%22%20fill%3D%22%231f9d55%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22/%3E%3Cpath%20d%3D%22M44%2046%20l3%203%20l5-6%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f5f5f2;--card:#fff;--ink:#1f2328;--mute:#6a707a;--line:#e2e2dc;--acc:#d8642c;--acc2:#2f6fdf;--ok:#1f9d55;--bad:#d64545;--warn:#b37400;--beige:#f3ead6;--beige2:#e6d8b8}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.5 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--card);border-bottom:2px solid var(--acc)}
+.hw{max-width:1280px;margin:auto;padding:8px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+h1{font-size:17px;margin:0 8px 0 0;font-weight:700}h1 small{font-weight:500;color:var(--acc)}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+button{font:inherit;color:inherit;cursor:pointer}
+.nb,.btn{border:1px solid var(--line);background:var(--card);padding:8px 13px;border-radius:9px;min-height:40px}
+.nb.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
+.btn.blue{background:var(--acc2);border-color:var(--acc2);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+main{max-width:1280px;margin:auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+.card h2{font-size:15px;margin:0 0 10px;color:var(--mute);font-weight:600}
+.muted{color:var(--mute)}.small{font-size:13px}
+.opts{display:grid;gap:6px}
+.opt{display:flex;gap:10px;align-items:center;padding:9px 12px;border:1px solid var(--line);border-radius:9px;cursor:pointer;background:#fff}
+.opt input{width:18px;height:18px;accent-color:var(--acc)}
+.opt.on{border-color:var(--acc);background:#fdf3ed}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 11px;font-size:14px;min-height:36px}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sp{flex:1}
+.big{font-size:20px;font-weight:700}
+/* quiz */
+.qwrap{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+.qwrap.withk{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+.qhead{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.qmeta{font-size:13px;color:var(--mute)}
+.qimg{width:100%;max-width:1000px;display:block;margin:6px auto;background:#fff;border-radius:6px;cursor:zoom-in}
+.zoom{position:fixed;inset:0;background:#fff;z-index:60;overflow:auto;-webkit-overflow-scrolling:touch}.zoom img{width:200%;max-width:none;display:block}.zoom button{position:fixed;top:10px;right:10px;z-index:61}
+.zhint{text-align:center;font-size:12px;color:var(--mute)}
+.fig{width:100%;max-width:700px;display:block;margin:10px auto;border:1px solid var(--line);border-radius:6px}
+.ans{display:flex;gap:10px;justify-content:center;margin:14px 0 8px;flex-wrap:wrap}
+.ans button{width:54px;height:54px;border-radius:50%;font-size:20px;font-weight:700;border:2px solid #cfcfc8;background:#fff}
+.ans button.sel{border-color:var(--acc2);background:#e7efff;color:var(--acc2)}
+.ans button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.ans button.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.fb{text-align:center;font-weight:600;min-height:24px}
+.korb{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.korb button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:5px 10px;font-size:13px;min-height:34px}
+.korb button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.nav2{display:flex;justify-content:space-between;gap:8px;margin-top:12px;flex-wrap:wrap}
+.info{background:#f7f8fa;border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin-top:12px;font-size:14px}
+.kpanel{background:var(--beige);border:1px solid var(--beige2);border-radius:12px;padding:6px 16px 14px;position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto}
+.kpanel .kh{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-6px;background:var(--beige);padding:8px 0;border-bottom:1px solid var(--beige2)}
+.kc p{margin:0 0 .21cm}.kc .standard{margin-bottom:.21cm;line-height:130%}.kc .numbers{margin-left:1.4em;text-indent:-1.4em;margin-bottom:1em;line-height:130%}.kc .alpha{margin-left:1.4em;text-indent:-1.55em;margin-bottom:1em;line-height:130%}.kc .alpha-return{margin-left:1.5em;text-indent:0;margin-bottom:1em;line-height:130%}.kc .top-position{position:relative;top:-2px}.kc .mce-nbsp-wrap{line-height:0}.kc .leerzeichen{font-size:1px}.kc table{border-collapse:collapse;margin:6px 0}.kc .mathnormal{font-style:italic}.kc .katex-block{text-align:center}.kc img.tex{max-width:100%}
+.dots{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0}
+.dot{width:26px;height:26px;border-radius:6px;border:1px solid var(--line);background:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.dot.a{background:#e7efff;border-color:#b9cdf5}.dot.r{background:#d9f2e3;border-color:#9fd8b6}.dot.w{background:#f9dcdc;border-color:#eeaaaa}.dot.cur{outline:2px solid var(--acc)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;font-size:14px}
+th{font-size:12px;color:var(--mute);font-weight:600}
+tr.click{cursor:pointer}tr.click:hover td{background:#faf6f1}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.p-hi{background:#fde8e8;color:#b42323}.p-mid{background:#fff3d6;color:#8a5d00}.p-lo{background:#eef1f5;color:#56606c}
+.p-same{background:#e4f4ea;color:#17703e}.p-var{background:#eaf0fb;color:#2a55a8}
+.bar{height:8px;background:#ececE6;border-radius:4px;overflow:hidden;min-width:60px}.bar i{display:block;height:100%;background:var(--ok)}
+.num{text-align:right;white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-bottom:12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}.stat b{font-size:22px;display:block}
+.days{display:flex;align-items:flex-end;gap:3px;height:90px;margin-top:8px}
+.days div{flex:1;background:var(--acc);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.days div span{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font-size:10px;color:var(--mute)}
+.kcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.35);display:flex;align-items:flex-end;justify-content:center;z-index:50}
+.sheet{background:var(--beige);width:100%;max-height:85vh;overflow:auto;border-radius:16px 16px 0 0;padding:6px 16px 20px}
+.sheet .kh{position:sticky;top:-6px;background:var(--beige);display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--beige2)}
+.dlg{background:#fff;border-radius:12px;padding:18px;max-width:420px;margin:auto auto 30vh;width:92%}
+.links a{color:var(--acc2)}
+.gate{position:fixed;inset:0;background:var(--bg);z-index:100;display:flex;align-items:center;justify-content:center;padding:16px}
+.gate .box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;max-width:440px;width:100%;text-align:center}
+.gate .code{font:700 28px/1.2 ui-monospace,Consolas,monospace;letter-spacing:2px;background:var(--beige);border-radius:10px;padding:12px;margin:14px 0;user-select:all}
+@media(max-width:899px){.qwrap.withk{grid-template-columns:minmax(0,1fr)}.kpanel.side{display:none}}
+@media(max-width:600px){main{padding:10px}.card{padding:12px}h1{font-size:15px;width:100%}.nb{padding:7px 10px;font-size:14px}.ans button{width:50px;height:50px}.hide-s{display:none}th,td{padding:6px 5px;font-size:13px}}
+
+/* ===== v3 App-Design ===== */
+:root{--bg:#f4f2ee;--ink:#17202a;--mute:#6b717a;--line:#e7e3dc;--acc:#e2552c;--accd:#c24420;--accl:#fdede6}
+body{font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.hw{max-width:1100px;padding:10px 18px;flex-wrap:nowrap}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+.brand b{font-size:17px;letter-spacing:-.01em;display:block;line-height:1.15}.brand small{color:var(--mute);font-size:13px;display:block}
+.homel{font-size:13px;color:var(--mute);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:5px 11px;white-space:nowrap}
+#nav{margin-left:auto;background:#f0ede7;padding:4px;border-radius:13px;gap:2px;flex-wrap:nowrap}
+#nav .nb{border:0;background:transparent;border-radius:10px;padding:8px 14px;font-weight:600;color:var(--mute);min-height:38px;display:flex;gap:7px;align-items:center}
+#nav .nb svg,.bnav svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#nav .nb.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.bnav{display:none}
+main{max-width:1100px;padding:18px}
+.card{border:0;border-radius:16px;padding:18px;box-shadow:0 1px 2px rgba(23,32,42,.05),0 6px 22px rgba(23,32,42,.05)}
+.card h2{color:var(--ink);font-size:16px}
+.btn{border-radius:12px;font-weight:600;min-height:44px;padding:9px 16px}
+.btn.pri{background:var(--acc);border-color:var(--acc);box-shadow:0 3px 10px rgba(226,85,44,.25)}
+.btn.pri:hover{background:var(--accd)}
+.chip{min-height:38px;padding:7px 13px}.chip.on{background:var(--acc);border-color:var(--acc)}
+.opt{border-radius:12px;padding:11px 14px}.opt.on{border-color:var(--acc);background:var(--accl)}
+.ans button{width:60px;height:60px;border-color:#dcd7ce;transition:transform .08s}.ans button:active{transform:scale(.94)}
+.ans button:hover:not(.ok):not(.bad){border-color:var(--acc)}
+.qprog{height:6px;background:#efebe4;border-radius:99px;overflow:hidden;margin:-4px 0 12px}.qprog i{display:block;height:100%;background:var(--acc);border-radius:99px;transition:width .2s}
+h3.sec{font-size:18px;margin:26px 4px 12px;letter-spacing:-.01em}
+.dash{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.ring{position:relative;width:128px;height:128px}.ring svg{width:128px;height:128px;transform:rotate(-90deg)}
+.ring div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.ring b{font-size:28px;line-height:1}.ring span{font-size:12px;color:var(--mute)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.kpi{background:#f7f5f1;border-radius:12px;padding:10px 12px}.kpi b{display:block;font-size:22px;line-height:1.2}.kpi span{font-size:13px;color:var(--mute)}
+.qa{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.tile{display:flex;flex-direction:column;gap:4px;text-align:left;border:0;border-radius:16px;padding:16px;background:#fff;box-shadow:0 1px 2px rgba(23,32,42,.05),0 6px 22px rgba(23,32,42,.05);min-height:112px}
+.tile:hover{outline:2px solid var(--acc)}
+.tile .ic{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:4px}
+.tile .ic svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tile b{font-size:15px}.tile span{font-size:13px;color:var(--mute)}
+.tile:disabled{opacity:.5}
+.gate .box{border:0;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,.08)}
+@media(max-width:899px){.qa{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){
+ #nav{display:none}.homel{margin-left:auto}
+ .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ .bnav .nb{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;font-weight:600;color:var(--mute);padding:4px 2px;min-height:48px}
+ .bnav .nb svg{width:22px;height:22px}.bnav .nb.on{color:var(--acc)}
+ main{padding:12px 12px calc(86px + env(safe-area-inset-bottom))}
+ .dash{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.kpis{width:100%}
+ .ans button{width:54px;height:54px}
+ h1{width:auto}
+}
+mark{background:#ffe08a;color:inherit;padding:0 1px;border-radius:3px}
+.sbox{display:flex;gap:8px;align-items:center}.sbox input{flex:1;font:inherit;font-size:17px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.hit{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:none;padding:12px 4px}.hit:hover{background:#faf7f2}
+.hit .hm{font-size:13px;color:var(--mute)}.hit .hs{font-size:14px;margin-top:3px;color:#33404c}
+.resume{border:2px solid var(--acc)!important}
+@media(max-width:720px){#nav .nb span{display:none}}
+@media(max-width:1000px) and (min-width:721px){#nav .nb span{display:none}}
+
+.qiw{position:relative;max-width:1000px;margin:6px auto;touch-action:manipulation}
+.qiw .qimg{max-width:100%;margin:0;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.mdot{position:absolute;width:18px;height:18px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.3),0 1px 3px rgba(0,0,0,.3);pointer-events:none}
+.mmenu{position:fixed;z-index:80;background:#fff;border-radius:14px;box-shadow:0 10px 34px rgba(0,0,0,.22);padding:6px;min-width:200px}
+.mmenu button{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;padding:10px 12px;border-radius:9px;font-size:15px;text-align:left;min-height:44px}
+.mmenu button:hover{background:#f4f2ee}.mmenu .dot{width:16px;height:16px;border-radius:50%;flex:none}
+.mmenu hr{border:0;border-top:1px solid var(--line);margin:4px 6px}
+.qtimer{font:700 18px ui-monospace,Consolas,monospace;padding:4px 10px;border-radius:10px;background:#f4f2ee;min-width:78px;text-align:center}
+.qtimer.over{background:#fde8e8;color:#d64545}
+.kimgw{border-top:1px solid #000;margin-top:12px;padding-top:16px;display:flex;justify-content:center}.kimgw img{max-width:100%}
+.qa{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+@media(max-width:899px){.qa{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body><script>if(!navigator.serviceWorker||!navigator.serviceWorker.controller)location.replace("index.html")</script>
+<header><div class="hw"><a class="brand" id="brand" href="#"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0743f"/><stop offset="1" stop-color="#c9401b"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="16" fill="url(#lg)"/><path d="M20 46 L32 16 L44 46" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 35 H39" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="48" cy="46" r="9" fill="#1f9d55" stroke="#fff" stroke-width="3"/><path d="M44 46 l3 3 l5-6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span><b>Altfragen-Trainer</b><small id="tagname"></small></span></a>
+<a class="homel" id="homel" href="#" style="display:none">⌂ Alle Prüfungstage</a>
+<nav id="nav"><button class="nb on" data-v="start"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z M8 9h8 M8 13h5" /></svg><span>Üben</span></button><button class="nb" data-v="suche"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Suche</span></button><button class="nb" data-v="rep"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4"/></svg><span>Wiederholungen</span></button><button class="nb" data-v="korb"><svg viewBox="0 0 24 24"><path d="M3 9h18l-2 11H5z M8 9l4-5 4 5"/></svg><span>Körbe</span></button><button class="nb" data-v="stats"><svg viewBox="0 0 24 24"><path d="M5 20V11 M12 20V5 M19 20v-7"/></svg><span>Statistik</span></button></nav></div></header>
+<nav class="bnav" id="bnav"><button class="nb on" data-v="start"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z M8 9h8 M8 13h5" /></svg><span>Üben</span></button><button class="nb" data-v="suche"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span>Suche</span></button><button class="nb" data-v="rep"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 4v4h-4M20 12a8 8 0 0 1-14 5.3M4 20v-4h4"/></svg><span>Wiederholungen</span></button><button class="nb" data-v="korb"><svg viewBox="0 0 24 24"><path d="M3 9h18l-2 11H5z M8 9l4-5 4 5"/></svg><span>Körbe</span></button><button class="nb" data-v="stats"><svg viewBox="0 0 24 24"><path d="M5 20V11 M12 20V5 M19 20v-7"/></svg><span>Statistik</span></button></nav>
+<main id="main"></main>
+<div id="ov"></div>
+<style>
+#g8{position:fixed;inset:0;z-index:9999;background:var(--bg,#f5f5f2);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 14px;font:16px/1.5 "Segoe UI",Roboto,Arial,sans-serif;color:#1f2328}
+#g8 .bx{background:#fff;border:1px solid #e2e2dc;border-radius:14px;padding:20px;max-width:460px;width:100%;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+#g8 h2{margin:0 0 6px;font-size:20px}#g8 p{margin:6px 0}#g8 .mu{color:#6a707a;font-size:14px}
+#g8 .cd{font:700 22px ui-monospace,Consolas,monospace;letter-spacing:1px;margin:6px 0 10px;user-select:all}
+#g8 .ch{display:flex;gap:8px;margin:8px 0 10px;flex-wrap:wrap}
+#g8 .ch label{flex:1 1 150px;border:2px solid #e2e2dc;border-radius:10px;padding:10px 12px;cursor:pointer;display:flex;gap:8px;align-items:center}
+#g8 .ch label:has(input:checked){border-color:#d8642c;background:#fdf3ee}
+#g8 .bt{font:inherit;cursor:pointer;border:1px solid #e2e2dc;background:#fff;border-radius:9px;padding:10px 14px;min-height:44px;text-decoration:none;color:inherit;display:inline-block}
+#g8 .pr{background:#d8642c;border-color:#d8642c;color:#fff;font-weight:600}
+#g8 textarea{resize:vertical;font:600 17px ui-monospace,Consolas,monospace;width:100%;padding:10px 12px;border:1px solid #e2e2dc;border-radius:9px;text-transform:uppercase;box-sizing:border-box}
+#g8 hr{border:0;border-top:1px solid #e2e2dc;margin:16px 0}#g8 .er{color:#d64545;font-weight:600}#g8 .ok{color:#1f9d55;font-weight:600}
+#g8 .bar{height:8px;background:#eee;border-radius:4px;overflow:hidden;margin-top:10px}#g8 .bar i{display:block;height:100%;width:0;background:#d8642c}
+</style>
+<div id="g8"><div class="bx"><p class="mu">Lade…</p></div></div>
+<script>
+window.__back=()=>{for(const s of ['.zoom button','#cn','#kc2','#kc','#qx']){const e=document.querySelector(s);if(e){e.click();return true}}
+ const n=document.querySelector('.nb.on[data-v]'),h=document.querySelector('.nb[data-v="start"]');if(!document.getElementById('g8')&&n&&n.dataset.v!=='start'&&h){h.click();return true}return false};
+// Bilder: liegen nach dem Entschluesseln nur im Speicher dieses Fensters
+window.__kb=(()=>{let B=[],R=[],P=[],n=0,U=new Map();
+ const flush=()=>{if(P.length){B.push(new Blob(P));P=[];n=0}};
+ return {reset(){B=[];R=[];P=[];n=0},count:()=>R.length,flush,
+  add(b){if(n>6e6)flush();R.push([B.length,n,b.length]);P.push(b);n+=b.length;return '~kb'+(R.length-1)},
+  url(v){v=String(v);if(!v.startsWith('~kb'))return 'data:image/webp;base64,'+v;const i=+v.slice(3);let u=U.get(i);
+   if(!u){const r=R[i];u=URL.createObjectURL(B[r[0]].slice(r[1],r[1]+r[2],'image/webp'));U.set(i,u);if(U.size>80){const k=U.keys().next().value;URL.revokeObjectURL(U.get(k));U.delete(k)}}return u}}})();
+// ---- kbv8 crypto helpers (pure JS, no WebCrypto needed) ----
+const K8=(()=>{
+const KK=new Uint32Array(64),H0=new Uint32Array(8);
+{let n=2,c=0;const fr=(x)=>((x-Math.floor(x))*4294967296)>>>0;
+ while(c<64){let p=true;for(let d=2;d*d<=n;d++)if(n%d===0){p=false;break}
+  if(p){if(c<8)H0[c]=fr(Math.sqrt(n));KK[c]=fr(Math.cbrt(n));c++}n++}}
+function sha256(msg){const l=msg.length,nb=((l+9+63)>>6)<<6,m=new Uint8Array(nb);m.set(msg);m[l]=0x80;
+  const bl=l*8;for(let i=0;i<8;i++)m[nb-1-i]=Math.floor(bl/Math.pow(2,8*i))&255;
+  const h=new Uint32Array(H0),w=new Uint32Array(64);
+  for(let o=0;o<nb;o+=64){for(let i=0;i<16;i++)w[i]=(m[o+4*i]<<24)|(m[o+4*i+1]<<16)|(m[o+4*i+2]<<8)|m[o+4*i+3];
+    for(let i=16;i<64;i++){const a=w[i-15],b=w[i-2];
+      const s0=((a>>>7)|(a<<25))^((a>>>18)|(a<<14))^(a>>>3),s1=((b>>>17)|(b<<15))^((b>>>19)|(b<<13))^(b>>>10);w[i]=(w[i-16]+s0+w[i-7]+s1)|0}
+    let [a,b,c,d,e,f,g,hh]=h;
+    for(let i=0;i<64;i++){const S1=((e>>>6)|(e<<26))^((e>>>11)|(e<<21))^((e>>>25)|(e<<7)),ch=(e&f)^(~e&g),t1=(hh+S1+ch+KK[i]+w[i])|0;
+      const S0=((a>>>2)|(a<<30))^((a>>>13)|(a<<19))^((a>>>22)|(a<<10)),mj=(a&b)^(a&c)^(b&c),t2=(S0+mj)|0;
+      hh=g;g=f;f=e;e=(d+t1)|0;d=c;c=b;b=a;a=(t1+t2)|0}
+    h[0]+=a;h[1]+=b;h[2]+=c;h[3]+=d;h[4]+=e;h[5]+=f;h[6]+=g;h[7]+=hh}
+  const out=new Uint8Array(32);for(let i=0;i<8;i++){out[4*i]=h[i]>>>24;out[4*i+1]=h[i]>>>16;out[4*i+2]=h[i]>>>8;out[4*i+3]=h[i]}return out}
+const te=s=>new TextEncoder().encode(s);
+const cat=(...a)=>{const r=new Uint8Array(a.reduce((x,y)=>x+y.length,0));let o=0;for(const x of a){r.set(x,o);o+=x.length}return r};
+const hex=b=>[...b].map(x=>x.toString(16).padStart(2,'0')).join('');
+const unhex=s=>new Uint8Array(s.match(/../g).map(x=>parseInt(x,16)));
+const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+function b32enc(b){let bits=0,v=0,s='';for(const x of b){v=(v<<8)|x;bits+=8;while(bits>=5){s+=A[(v>>>(bits-5))&31];bits-=5}}if(bits)s+=A[(v<<(5-bits))&31];return s}
+function b32dec(s){s=s.toUpperCase().split('').filter(c=>A.includes(c)).join('');if(s.length!==26)return null;
+  let bits=0,v=0;const o=[];for(const c of s){v=((v<<5)|A.indexOf(c))&0xffff;bits+=5;if(bits>=8){o.push((v>>>(bits-8))&255);bits-=8}}return new Uint8Array(o.slice(0,16))}
+const grp=s=>s.match(/.{1,4}/g).join('-');
+const wrapKey=(dev,S)=>sha256(te('kbv8-wrap|'+dev+'|'+S)).slice(0,16);
+const fachKey=(kall,S)=>sha256(cat(te('kbv8-fach|'+S),kall)).slice(0,16);
+const chk=k=>hex(sha256(cat(te('kbv8-chk|'),k)).slice(0,8));
+const encKey=k=>sha256(cat(te('kbv8-enc|'),k));
+const xor=(a,b)=>a.map((x,i)=>x^b[i]);
+// code for device dev and scope S ('ALL' or a subject); kall = master key (admin only)
+function makeCode(kall,dev,S){const k=S==='ALL'?kall:fachKey(kall,S);return grp(b32enc(xor(k,wrapKey(dev,S))))}
+// returns {k: subject key, typ} or null
+function openCode(code,dev,S,V){const b=b32dec(code);if(!b)return null;
+  for(const typ of ['ALL',S]){const k0=xor(b,wrapKey(dev,typ)),k=typ==='ALL'?fachKey(k0,S):k0;if(chk(k)===V)return {k,typ}}return null}
+async function chacha(key,nonce,d,prog,ctr){const c=new Uint32Array(16),x=new Uint32Array(16),ks=new Uint32Array(16);
+  const kw=new DataView(key.buffer,key.byteOffset,32),nw=new DataView(nonce.buffer,nonce.byteOffset,12);
+  c[0]=0x61707865;c[1]=0x3320646e;c[2]=0x79622d32;c[3]=0x6b206574;for(let i=0;i<8;i++)c[4+i]=kw.getUint32(4*i,true);
+  c[12]=ctr||0;for(let i=0;i<3;i++)c[13+i]=nw.getUint32(4*i,true);
+  const n=d.length,full=n>>6,w32=new Uint32Array(d.buffer,d.byteOffset,full*16);
+  const R=(a,b,cc,dd)=>{x[a]+=x[b];x[dd]^=x[a];x[dd]=(x[dd]<<16)|(x[dd]>>>16);x[cc]+=x[dd];x[b]^=x[cc];x[b]=(x[b]<<12)|(x[b]>>>20);
+    x[a]+=x[b];x[dd]^=x[a];x[dd]=(x[dd]<<8)|(x[dd]>>>24);x[cc]+=x[dd];x[b]^=x[cc];x[b]=(x[b]<<7)|(x[b]>>>25)};
+  const blk=()=>{x.set(c);for(let r=0;r<10;r++){R(0,4,8,12);R(1,5,9,13);R(2,6,10,14);R(3,7,11,15);R(0,5,10,15);R(1,6,11,12);R(2,7,8,13);R(3,4,9,14)}
+    for(let i=0;i<16;i++)ks[i]=x[i]+c[i];c[12]++};
+  for(let b=0;b<full;b++){blk();const o=b*16;for(let i=0;i<16;i++)w32[o+i]^=ks[i];if((b&65535)===65535){if(prog)prog(b/full);await new Promise(r=>setTimeout(r,0))}}
+  if(n&63){blk();const kb=new Uint8Array(ks.buffer);for(let i=full*64;i<n;i++)d[i]^=kb[i-full*64]}}
+return {sha256,te,cat,hex,unhex,b32enc,b32dec,makeCode,openCode,fachKey,chk,encKey,chacha};
+})();
+
+(async()=>{
+const C={"S": "PH", "V": "e0d50bda30fca918", "nonce": "db0b1acd4886d5f6478cf03d", "total": 53885507, "gate": "https://gist.githubusercontent.com/laith43-lab/dc59cb8511b08e570f6338f3313cb8f6/raw/zugang.json", "galt": ["ED5L-9T4Z", "ZX3X-2379", "GEME-DHGG", "57ZX-PY5T", "ZLEN-XYK8", "2CPN-FD52", "KM9J-P96N", "YEP7-B8LQ", "HFBB-8D4K", "Z8YX-VSUS", "KYMG-85AH", "623F-D5W4", "S7G3-BT7S", "HGKM-2FUY", "ESFB-9Y36", "FRY2-7HTU", "WXS9-FV48", "FM99-FNZB", "3TKB-LM5C", "HNRR-EKGD", "F8S2-MZH6", "5FDL-WE54", "6RE7-KC23", "6RE7-KC2J", "ZBYX-YSUS"], "parts": 7};
+const FN={CH:'Chemie',BI:'Biologie',PH:'Physik',AN:'Analytik'};
+const g8=document.getElementById('g8'),bx=g8.querySelector('.bx');
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function devId(){let d=ls.get('kbGeraet');if(!d){const A='ABCDEFGHJKLMNPQRSTUVWXYZ23456789',r=new Uint8Array(8);crypto.getRandomValues(r);d=[...r].map(x=>A[x%A.length]).join('');d=d.slice(0,4)+'-'+d.slice(4);ls.set('kbGeraet',d)}return d}
+const dev=devId(),SK='kbZ8_'+C.S;
+const st=()=>{try{return JSON.parse(ls.get(SK)||'{}')}catch(e){return {}}};
+const codeList=()=>{try{return JSON.parse(ls.get('kbCodes8')||'[]')}catch(e){return []}};
+const RX=/[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{4}-[A-Z2-9]{2}(?![A-Z2-9])|(?<![A-Z2-9-])[A-Z2-9]{26}(?![A-Z2-9])/g;
+function stored(){for(const c of [ls.get('kbCode8_ALL'),ls.get('kbCode8_'+C.S),...codeList()]){if(c){const r=K8.openCode(c,dev,C.S,C.V);if(r)return r}}return null}
+async function liste(){try{const ac=new AbortController(),to=setTimeout(()=>ac.abort(),9000);
+  const r=await fetch(C.gate+'?t='+Date.now(),{cache:'no-store',signal:ac.signal});clearTimeout(to);if(!r.ok)throw 0;const j=await r.json();
+  const G=j.geraete||{},has=c=>Object.prototype.hasOwnProperty.call(G,c);
+  return j.aktiv!==false&&(has(dev+'-'+C.S)||has(dev+'-ALL')||(C.galt.includes(dev)&&has(dev)))?'ok':'nein'}catch(e){return 'offline'}}
+function lock(kind,info){
+  const T={neu:['Freischaltung nötig','Diese Datei ist verschlüsselt. Du brauchst einen Freischaltcode von Laith.'],
+    gesperrt:['Zugang gesperrt','Dein Code stimmt, aber dieses Gerät ist gerade nicht (mehr) freigeschaltet. Wende dich an Laith.'],
+    warte:['Fast geschafft','Dein Code stimmt. Laiths Freischaltung ist aber noch nicht angekommen. Das dauert bis zu 5 Minuten. Tippe dann auf „Erneut prüfen“.'],
+    offline:['Internet nötig','Die App muss mindestens alle 7 Tage kurz online prüfen, ob sie noch freigeschaltet ist. Bitte mit dem Internet verbinden und „Erneut prüfen“ tippen.']}[kind];
+  const has=!!stored();
+  bx.innerHTML=`<h2>${T[0]}</h2><p class="mu">${T[1]}</p>
+  <p class="mu" style="margin-top:12px">Dein Gerätecode</p><div class="cd">${dev}</div>
+  ${has?'':`<p style="margin-top:12px"><b>Was möchtest du freischalten lassen?</b></p>
+  <div class="ch"><label><input type="radio" name="w" value="ALL" checked> Alle Fächer</label><label><input type="radio" name="w" value="E"> Einzelne Fächer</label></div>
+  <div class="ch" id="ef" style="display:none">${Object.keys(FN).map(k=>`<label><input type="checkbox" name="f" value="${k}" ${k===C.S?'checked':''}> ${FN[k]}</label>`).join('')}</div>
+  <a class="bt pr" id="wa" target="_blank" rel="noopener">📲 Per WhatsApp anfragen</a> <button class="bt" id="cp">Text kopieren</button>
+  <hr><p><b>Freischaltcode eingeben</b></p><p class="mu" style="margin-top:0">Füge einfach die ganze Nachricht von Laith ein. Die Codes funktionieren nur auf diesem Gerät.</p>
+  <textarea id="g8cd" rows="3" autocomplete="off" spellcheck="false" placeholder="Code oder die ganze Nachricht von Laith einfügen"></textarea>
+  <div style="margin-top:10px"><button class="bt pr" id="g8go">Freischalten</button></div>`}
+  ${has?'<div style="margin-top:12px"><button class="bt pr" id="re">Erneut prüfen</button> <button class="bt" id="nc">Anderen Code eingeben</button></div>':''}
+  <p id="g8ms" style="min-height:1.5em">${info||''}</p>`;
+  const msg=(t,c)=>{const m=document.getElementById('g8ms');m.className=c||'';m.textContent=t};
+  const sel=()=>{const w=(bx.querySelector('input[name=w]:checked')||{}).value||'ALL';return w==='ALL'?null:[...bx.querySelectorAll('input[name=f]:checked')].map(x=>x.value)};
+  const txt=()=>{const f=sel();return `Hallo Laith, bitte schalte mich für den Altfragen-Trainer frei: ${f?'FÄCHER: '+f.map(k=>FN[k].toUpperCase()).join(', '):'ALLE FÄCHER'}. Mein Gerätecode: ${dev}`};
+  const wa=document.getElementById('wa');if(wa){const up=()=>{const f=sel();document.getElementById('ef').style.display=f?'flex':'none';
+      const bad=f&&!f.length;wa.style.opacity=bad?.5:1;wa.style.pointerEvents=bad?'none':'';wa.href='https://wa.me/?text='+encodeURIComponent(txt())};
+    up();bx.querySelectorAll('input[name=w],input[name=f]').forEach(r=>r.onchange=up)}
+  const cp=document.getElementById('cp');if(cp)cp.onclick=()=>{try{navigator.clipboard.writeText(txt());msg('Kopiert.','ok')}catch(e){msg(txt())}};
+  const go=document.getElementById('g8go');if(go)go.onclick=async()=>{const t=document.getElementById('g8cd').value.toUpperCase(),cs=t.match(RX)||[];
+    if(!cs.length)return msg('Kein vollständiger Code gefunden. Ein Code hat 26 Zeichen.','er');
+    const l=codeList();for(const c of cs)if(!l.includes(c))l.push(c);ls.set('kbCodes8',JSON.stringify(l.slice(-40)));
+    if(!cs.some(c=>K8.openCode(c,dev,C.S,C.V)))return msg('Gespeichert, aber kein Code passt zu '+FN[C.S]+' auf diesem Gerät. Die anderen Fächer öffnen sich in ihren Dateien.','er');
+    msg('Code stimmt ✓ Prüfe Freischaltung…','ok');start()};
+  const re=document.getElementById('re');if(re)re.onclick=()=>{msg('Prüfe…');start()};
+  const nc=document.getElementById('nc');if(nc)nc.onclick=()=>{ls.del('kbCode8_ALL');ls.del('kbCode8_'+C.S);ls.set('kbCodes8',JSON.stringify(codeList().filter(c=>!K8.openCode(c,dev,C.S,C.V))));lock('neu')};
+}
+async function start(){
+  const r=stored();if(!r)return lock('neu');
+  const s=st(),now=Date.now(),fresh=s.ok===1&&s.last&&now>=s.last&&now-s.last<7*864e5;
+  const l=await liste();
+  if(l==='ok')ls.set(SK,JSON.stringify({ok:1,last:now}));
+  else if(l==='nein'){ls.set(SK,JSON.stringify({ok:0,last:s.last||0}));return lock(s.ok===1||s.seen?'gesperrt':'warte')}
+  else if(!fresh)return lock('offline');
+  await run(r.k)}
+async function run(k){
+  bx.innerHTML='<h2>Wird geöffnet…</h2><p class="mu" id="pt">Entschlüssele die Fragen. Das dauert ein paar Sekunden.</p><div class="bar"><i id="pb"></i></div>';
+  const pb=document.getElementById('pb'),P=f=>pb.style.width=Math.round(f*100)+'%';
+  await new Promise(r=>setTimeout(r,30));
+  try{
+    if(typeof DecompressionStream==='undefined')throw new Error('Dein Browser ist zu alt. Bitte Chrome oder Safari aktualisieren.');
+    const b64=s=>{if(Uint8Array.fromBase64)return Uint8Array.fromBase64(s);const t=atob(s),b=new Uint8Array(t.length);for(let i=0;i<t.length;i++)b[i]=t.charCodeAt(i);return b};
+    const oeffnen=async extract=>{
+      __kb.reset();const key=K8.encKey(k),nonce=K8.unhex(C.nonce);let off=0,i=0;
+      const src=new ReadableStream({async pull(c){
+        if(i>=C.parts){if(off!==C.total){c.error(new Error('Daten unvollständig. Bitte neu herunterladen.'));return}c.close();return}
+        const r=await fetch('e/'+C.S+'_'+i+'.bin');if(!r.ok)throw new Error('Daten konnten nicht geladen werden. Bitte Internet prüfen.');
+        const d=new Uint8Array(await r.arrayBuffer());await K8.chacha(key,nonce,d,null,off/64);off+=d.length;i++;P(0.97*off/C.total);
+        await new Promise(r=>setTimeout(r,0));c.enqueue(d)}},{highWaterMark:0});
+      const rd=src.pipeThrough(new DecompressionStream('gzip')).getReader();
+      const asc=new TextDecoder(),enc=new TextEncoder(),out=[],SIG=[85,107,108,71,82];let carry=new Uint8Array(0),inn=null;
+      const feed=(ch,end)=>{let a=ch;if(carry.length){a=new Uint8Array(carry.length+ch.length);a.set(carry);a.set(ch,carry.length);carry=new Uint8Array(0)}
+        let p=0;for(;;){
+          if(inn){const q=a.indexOf(34,p);if(q<0){inn.push(a.slice(p));return}
+            inn.push(a.slice(p,q));const all=new Uint8Array(inn.reduce((s,x)=>s+x.length,0));let o=0;for(const x of inn){all.set(x,o);o+=x.length}inn=null;
+            let t=null;if(all.length>200)try{t=enc.encode(__kb.add(b64(asc.decode(all))))}catch(e){}
+            out.push(t||all);p=q;out.push(a.slice(p,p+1));p++;continue}
+          let q=p,hit=-1;while(extract&&(q=a.indexOf(34,q))>=0){if(q+6>a.length&&!end)break;if(SIG.every((x,j)=>a[q+1+j]===x)){hit=q;break}q++}
+          if(hit>=0){out.push(a.slice(p,hit+1));p=hit+1;inn=[];continue}
+          if(extract&&q>=0&&!end){out.push(a.slice(p,q));carry=a.slice(q);return}
+          out.push(a.slice(p));return}};
+      for(;;){const {done,value}=await rd.read();if(done)break;feed(value,false)}
+      feed(new Uint8Array(0),true);if(inn)throw new Error('Daten beschädigt.');__kb.flush();
+      return new Blob(out).text()};
+    let text=await oeffnen(true);
+    if(__kb.count()){let n=0;text=text.replace(/data:image\/webp;base64,\$\{([^{}]+)\}/g,(_,x)=>{n++;return '${__kb.url('+x+')}'});if(!n)text=await oeffnen(false)}
+    P(1);
+    g8.remove();const sc=document.createElement('script');sc.textContent=text;document.body.appendChild(sc);
+  }catch(e){bx.innerHTML=`<h2>Öffnen fehlgeschlagen</h2><p class="er">${esc(e&&e.message||e)}</p><p class="mu">Falls das öfter passiert: Datei neu herunterladen oder Laith Bescheid geben.</p>`}
+}
+start();
+})();
+</script>
+
+</body>
+</html>

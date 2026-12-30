@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Altfragen"><meta name="robots" content="noindex,nofollow"><title>Altfragen-Trainer</title><meta name="theme-color" content="#ffffff"><link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2064%2064%22%20aria-hidden%3D%22true%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22lg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23f0743f%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23c9401b%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20x%3D%222%22%20y%3D%222%22%20width%3D%2260%22%20height%3D%2260%22%20rx%3D%2216%22%20fill%3D%22url%28%23lg%29%22/%3E%3Cpath%20d%3D%22M20%2046%20L32%2016%20L44%2046%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%226%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3Cpath%20d%3D%22M25%2035%20H39%22%20stroke%3D%22%23fff%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2246%22%20r%3D%229%22%20fill%3D%22%231f9d55%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223%22/%3E%3Cpath%20d%3D%22M44%2046%20l3%203%20l5-6%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%222.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f4f2ee;--ink:#17202a;--mute:#6b717a;--line:#e7e3dc;--acc:#e2552c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:auto;padding:calc(28px + env(safe-area-inset-top)) 18px 40px}
+.hero{display:flex;gap:16px;align-items:center;margin-bottom:22px}.hero svg{width:64px;height:64px;flex:none}
+h1{font-size:clamp(26px,5vw,34px);line-height:1.1;margin:0;letter-spacing:-.02em}.sub{color:var(--mute);margin:4px 0 0}
+.day{display:flex;align-items:center;gap:16px;background:#fff;border-radius:18px;padding:18px;margin-bottom:12px;text-decoration:none;color:inherit;
+box-shadow:0 1px 2px rgba(23,32,42,.05),0 6px 22px rgba(23,32,42,.05);transition:transform .1s}
+.day:hover{transform:translateY(-1px);outline:2px solid var(--acc)}
+.num{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;flex:none}
+.txt{flex:1;display:flex;flex-direction:column}.txt b{font-size:18px}.txt small{color:var(--mute);font-size:13px}
+.bar{height:6px;background:#efebe4;border-radius:99px;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;width:0;border-radius:99px}
+.go{font-size:30px;color:#c9c3b9}
+.box{background:#fff;border-radius:18px;padding:18px;margin:0 0 12px;box-shadow:0 1px 2px rgba(23,32,42,.05),0 6px 22px rgba(23,32,42,.05)}.box b{font-size:18px}.box p,.box ol{margin:6px 0;color:var(--mute)}.box ol{padding-left:20px}.box button{font:600 16px system-ui,sans-serif;min-height:44px;padding:9px 18px;border:0;border-radius:12px;background:var(--acc);color:#fff;margin-top:6px}.box button:disabled{opacity:.6}[hidden]{display:none!important}
+.note{color:var(--mute);font-size:14px;margin-top:22px}
+</style></head><body><div class="wrap">
+<div class="hero"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0743f"/><stop offset="1" stop-color="#c9401b"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="16" fill="url(#lg)"/><path d="M20 46 L32 16 L44 46" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M25 35 H39" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="48" cy="46" r="9" fill="#1f9d55" stroke="#fff" stroke-width="3"/><path d="M44 46 l3 3 l5-6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><div><h1>Altfragen-Trainer</h1><p class="sub">1. Staatsexamen Pharmazie · Frühjahr 2000 bis Frühjahr 2026 · mit Kommentaren</p></div></div>
+<div class="box" id="ios" hidden><b>Trainer starten</b><p>Ohne Installation, direkt hier. Gut zum Ausprobieren: Safari kann Fortschritt und Freischaltung löschen, wenn du 7 Tage nicht lernst.</p><button id="is">Jetzt starten</button></div>
+<div class="box" id="ios2" hidden><b>Als App behalten (empfohlen)</b><p>So bleibt dein Fortschritt erhalten. Apple erlaubt dafür keinen eigenen Knopf. So geht es in Safari:</p><ol><li>Unten auf <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#2a6fdb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-5px" aria-hidden="true"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg> tippen. Siehst du das Zeichen nicht, erst auf „•••“ und dann auf „Teilen“.</li><li>Nach unten wischen, „Zum Home-Bildschirm“ wählen (eventuell erst „Mehr“).</li><li>„Hinzufügen“ antippen. Fertig.</li></ol><p>Danach nur noch das neue Symbol benutzen. App und Browser haben je einen eigenen Gerätecode und Fortschritt.</p></div>
+<div class="box" id="inst" hidden><b>App installieren</b><p>Einmal tippen und bestätigen. Danach liegt der Trainer als App auf deinem Gerät.</p><button id="ig">App installieren</button></div>
+<div class="box" id="off" hidden><b id="ot">Offline nutzen</b><p id="od"></p><div class="bar"><i style="background:var(--acc)" id="ob"></i></div><button id="og">Alles herunterladen</button></div>
+<a class="day" href="Altfragen_Tag1_Chemie_mit_Kommentaren.html" data-tag="1" data-total="5375">
+<span class="num" style="background:#fdede6;color:#c24420">1</span>
+<span class="txt"><b>Chemie</b><small>Tag 1 · 5.375 Fragen</small>
+<span class="bar"><i style="background:#c24420"></i></span><small class="pr">noch nicht begonnen</small></span>
+<span class="go">›</span></a><a class="day" href="Altfragen_Tag2_Biologie_mit_Kommentaren.html" data-tag="2" data-total="5387">
+<span class="num" style="background:#e4f4ea;color:#17703e">2</span>
+<span class="txt"><b>Biologie</b><small>Tag 2 · 5.387 Fragen</small>
+<span class="bar"><i style="background:#17703e"></i></span><small class="pr">noch nicht begonnen</small></span>
+<span class="go">›</span></a><a class="day" href="Altfragen_Tag3_Physik_mit_Kommentaren.html" data-tag="3" data-total="4299">
+<span class="num" style="background:#e8effc;color:#2a55a8">3</span>
+<span class="txt"><b>Physik/Arzneiformen</b><small>Tag 3 · 4.299 Fragen</small>
+<span class="bar"><i style="background:#2a55a8"></i></span><small class="pr">noch nicht begonnen</small></span>
+<span class="go">›</span></a><a class="day" href="Altfragen_Tag4_Analytik_mit_Kommentaren.html" data-tag="4" data-total="4305">
+<span class="num" style="background:#f1e8fa;color:#7a3fb0">4</span>
+<span class="txt"><b>Analytik</b><small>Tag 4 · 4.305 Fragen</small>
+<span class="bar"><i style="background:#7a3fb0"></i></span><small class="pr">noch nicht begonnen</small></span>
+<span class="go">›</span></a>
+<p class="note">Dein Fortschritt wird nur auf diesem Gerät und in diesem Browser gespeichert.</p>
+</div>
+<script>
+{for(const a of document.querySelectorAll('.day')){let s=null;try{s=JSON.parse(localStorage.getItem('kbTrainer2_'+a.dataset.tag)||'null')}catch(e){}
+ if(!s||!s.last)continue;const n=Object.keys(s.last).length,t=+a.dataset.total,ok=Object.values(s.last).filter(v=>v===1).length;
+ a.querySelector('.bar i').style.width=Math.min(100,n/t*100)+'%';
+ a.querySelector('.pr').textContent=n.toLocaleString('de-DE')+' bearbeitet · '+(n?Math.round(ok/n*100):0)+' % zuletzt richtig'}}
+</script><script>
+const PACKS=[["e/CH_0.bin", 8388608], ["e/CH_1.bin", 8388608], ["e/CH_2.bin", 8388608], ["e/CH_3.bin", 8388608], ["e/CH_4.bin", 8388608], ["e/CH_5.bin", 8388608], ["e/CH_6.bin", 8388608], ["e/CH_7.bin", 1096425], ["e/BI_0.bin", 8388608], ["e/BI_1.bin", 8388608], ["e/BI_2.bin", 8388608], ["e/BI_3.bin", 8388608], ["e/BI_4.bin", 8388608], ["e/BI_5.bin", 8388608], ["e/BI_6.bin", 8388608], ["e/BI_7.bin", 8388608], ["e/BI_8.bin", 8388608], ["e/BI_9.bin", 8388608], ["e/BI_10.bin", 4963524], ["e/PH_0.bin", 8388608], ["e/PH_1.bin", 8388608], ["e/PH_2.bin", 8388608], ["e/PH_3.bin", 8388608], ["e/PH_4.bin", 8388608], ["e/PH_5.bin", 8388608], ["e/PH_6.bin", 3553859], ["e/AN_0.bin", 8388608], ["e/AN_1.bin", 8388608], ["e/AN_2.bin", 8388608], ["e/AN_3.bin", 8388608], ["e/AN_4.bin", 8388608], ["e/AN_5.bin", 8388608], ["e/AN_6.bin", 8388608], ["e/AN_7.bin", 5444433]],CB='altfragen-daten-v8',$=i=>document.getElementById(i);
+const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const installed=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+let ask=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;$('inst').hidden=false});
+addEventListener('appinstalled',()=>{$('inst').hidden=true});
+$('ig').onclick=async()=>{if(!ask)return;const a=ask;ask=null;$('inst').hidden=true;a.prompt();await a.userChoice};
+const days=[...document.querySelectorAll('.day')];
+let br=false;try{br=localStorage.getItem('imBrowser')==='1'}catch(e){}
+if(ios&&!installed&&!br){$('ios').hidden=$('ios2').hidden=false;days.forEach(a=>a.hidden=true);
+  $('is').onclick=()=>{try{localStorage.setItem('imBrowser','1')}catch(e){}$('ios').hidden=$('ios2').hidden=true;days.forEach(a=>a.hidden=false);start()}}
+else start();
+function start(){if('serviceWorker' in navigator)return init();$('off').hidden=false;$('og').hidden=true;$('ot').textContent='Browser nicht unterstützt';$('od').textContent='Bitte die Seite in Safari und über https öffnen.'}
+async function init(){
+  let ready=false;days.forEach(a=>a.addEventListener('click',e=>{if(!ready)e.preventDefault()}));
+  try{await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
+    if(!navigator.serviceWorker.controller)await new Promise(r=>{navigator.serviceWorker.addEventListener('controllerchange',r,{once:true});if(navigator.serviceWorker.controller)r()});ready=true}
+  catch(e){$('off').hidden=false;$('od').textContent='Die App konnte nicht geladen werden. Bitte Internet prüfen und neu öffnen.';$('og').textContent='Neu laden';$('og').onclick=()=>location.reload();return}
+  const c=await caches.open(CB),tot=PACKS.reduce((s,p)=>s+p[1],0);
+  const have=new Set((await c.keys()).map(r=>'e/'+r.url.split('/').pop()));let done=PACKS.filter(p=>have.has(p[0])).reduce((s,p)=>s+p[1],0);
+  const show=()=>{$('ob').style.width=done/tot*100+'%';$('od').textContent=Math.round(done/1e6)+' von '+Math.round(tot/1e6)+' MB auf diesem Gerät.'};
+  if(done>=tot)return;$('off').hidden=false;show();
+  $('og').onclick=async()=>{$('og').disabled=true;$('og').textContent='Lädt … App offen lassen';
+    try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist();
+      for(const [n,z] of PACKS){if(await c.match(n))continue;const r=await fetch(n,{cache:'no-store'});if(!r.ok)throw 0;await c.put(n,r);have.add(n);done=PACKS.filter(p=>have.has(p[0])).reduce((s,p)=>s+p[1],0);show()}
+      $('ot').textContent='Alles heruntergeladen';$('od').textContent='Die App läuft jetzt auch ohne Internet (Freischaltung alle 7 Tage online prüfen).';$('og').hidden=true}
+    catch(e){$('od').textContent='Download unterbrochen. Bitte Internet und freien Speicher prüfen, dann weiter laden.';$('og').disabled=false;$('og').textContent='Weiter laden'}}
+}
+</script></body></html>
